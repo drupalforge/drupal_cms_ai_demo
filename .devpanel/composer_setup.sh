@@ -21,6 +21,7 @@ composer config scripts.post-drupal-scaffold-cmd \
     'cd web/sites/default && test -z "$(grep '\''include \$devpanel_settings;'\'' settings.php)" && patch -Np1 -r /dev/null < $APP_ROOT/.devpanel/drupal-settings.patch || :'
 
 jq '.conflict["drupal/core"] = ">=11.5" |
+    .conflict["drupal/core-composer-scaffold"] = ">=11.5" |
     .conflict["drupal/core-project-message"] = ">=11.5" |
     .conflict["drupal/core-recipe-unpack"] = ">=11.5" |
     .conflict["drupal/core-vendor-hardening"] = ">=11.5"' \
